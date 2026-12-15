@@ -42,20 +42,11 @@ Route::get('/clear-config', function () {
 });
 
 Route::get('/execute-command', function () {
-    //    Artisan::call('storage:link');
-
-    // 1. Tell MySQL to stop checking for foreign key relations temporarily
-    DB::statement('SET FOREIGN_KEY_CHECKS=0;');
-
-    // 2. Safely wipe and re-migrate (using array syntax for flags)
-    Artisan::call('migrate:fresh', ['--seed' => true]);
-
-    // 3. Turn the safety checks back on
-    DB::statement('SET FOREIGN_KEY_CHECKS=1;');
-
+    //    return redirect()->route('login');
+    Artisan::call('storage:link');
+    Artisan::call('migrate:fresh --seed');
     Artisan::call('cache:clear');
     Artisan::call('view:clear');
-    Artisan::call('config:clear');
     Artisan::call('route:clear');
     Artisan::call('optimize');
     dd('All commands executed successfully');
