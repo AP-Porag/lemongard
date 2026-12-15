@@ -19,6 +19,7 @@ export default function Index({ services, filters: initialFilters }) {
         page: services?.current_page || 1,
         sortBy: initialFilters?.sortBy || 'name', // Service name by default
         sortDirection: initialFilters?.sortDirection || 'asc',
+        industries: [],
     });
 
     // ✅ FIX: debounce search (important)
@@ -33,8 +34,6 @@ export default function Index({ services, filters: initialFilters }) {
 
         return () => clearTimeout(timeout);
     }, [filters.search, filters.perPage, filters.page]);
-
-
 
     const sortedServices = services?.data || [];
 
@@ -58,7 +57,7 @@ export default function Index({ services, filters: initialFilters }) {
                     {row.name}
                 </span>
             ),
-        }
+        },
     ];
     const handleDelete = (id) => {
         if (!confirm('Are you sure you want to delete this industry?')) return;
@@ -69,10 +68,13 @@ export default function Index({ services, filters: initialFilters }) {
     };
     // Handle sort click
     const handleSort = (key) => {
-        setFilters(prev => ({
+        setFilters((prev) => ({
             ...prev,
             sortBy: key,
-            sortDirection: prev.sortBy === key && prev.sortDirection === 'asc' ? 'desc' : 'asc',
+            sortDirection:
+                prev.sortBy === key && prev.sortDirection === 'asc'
+                    ? 'desc'
+                    : 'asc',
             page: 1, // Reset to first page when sorting
         }));
     };
@@ -105,7 +107,7 @@ export default function Index({ services, filters: initialFilters }) {
                         total: services.total,
                         current_page: services.current_page,
                         last_page: services.last_page,
-                        searchPlaceholderText: "Search by name..."
+                        searchPlaceholderText: 'Search by name...',
                     }}
                     actions={(row) => ({
                         view: false,
@@ -116,6 +118,7 @@ export default function Index({ services, filters: initialFilters }) {
 
                         search_filter: true,
                         per_page_filter: true,
+                        industry_filter: false,
                     })}
                     baseRoute="admin.services"
                     filters={filters}

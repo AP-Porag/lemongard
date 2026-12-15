@@ -19,8 +19,8 @@ export default function Index({ industries, filters: initialFilters }) {
         page: industries?.current_page || 1,
         sortBy: initialFilters?.sortBy || 'name',
         sortDirection: initialFilters?.sortDirection || 'asc',
+        industries: initialFilters?.industries || [],
     });
-
 
     // ✅ Data sorting function
     const getSortedData = () => {
@@ -97,22 +97,23 @@ export default function Index({ industries, filters: initialFilters }) {
                 <DataTable
                     data={sortedIndustries}
                     columns={columns}
+                    industries={industries?.data || []}
                     meta={{
                         from: industries.from,
                         to: industries.to,
                         total: industries.total,
                         current_page: industries.current_page,
                         last_page: industries.last_page,
-                        searchPlaceholderText: "Search by name..."
+                        searchPlaceholderText: 'Search by name...',
                     }}
                     actions={(row) => ({
                         view: false,
                         edit: true,
                         delete: true,
 
-                        onDelete: () => handleDelete(row.id), // 🔥 THIS IS THE KEY
-
-                        search_filter: false,
+                        onDelete: () => handleDelete(row.id),
+                        industry_filter: false,
+                        search_filter: true,
                         per_page_filter: true,
                     })}
                     baseRoute="admin.industries"

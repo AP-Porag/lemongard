@@ -8,7 +8,14 @@ import {
     DropdownMenuItem,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
-import { MoreVertical, Edit, Trash2, EyeIcon, Check, CheckCircle } from 'lucide-react';
+import {
+    MoreVertical,
+    Edit,
+    Trash2,
+    EyeIcon,
+    Check,
+    CheckCircle,
+} from 'lucide-react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Input } from '@/components/ui/input.js';
 import {
@@ -20,7 +27,11 @@ import {
 } from '@/components/ui/select';
 import CustomDeleteModal from '@/components/common/CustomDeleteModal.jsx';
 import { toast } from 'sonner';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/public/ui/popover';
+import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from '@/components/public/ui/popover';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Badge } from '@/components/ui/badge';
 
@@ -68,18 +79,15 @@ export default function DataTable({
     const isServiceRoute = routeName === 'admin.services.index';
 
     const isMyRecordsRoute = routeName === 'app.my-records.index';
-
-
-
+    const resolvedFlags =
+        typeof actions === 'function' ? actions({}) : actions || {};
     const globalActions = {
         search_filter: true,
         status_filter: true,
         industry_filter: true,
         per_page_filter: true,
-        ...(typeof actions === 'object' ? actions : {}),
+        ...(typeof resolvedFlags === 'object' ? resolvedFlags : {}),
     };
-
-
 
     // PER ROW (many times)
     const resolveActions = (row) => {
@@ -93,7 +101,7 @@ export default function DataTable({
         router.delete(route(`${baseRoute}.destroy`, deleteId), {
             onSuccess: () => {
                 setDeleteId(null);
-                toast.success('Item deleted successfully!');
+                // toast.success('Item deleted successfully!');
             },
             onError: () => {
                 toast.error('Failed to delete the item.');
@@ -113,7 +121,7 @@ export default function DataTable({
                 onError: () => {
                     toast.error('Failed to resolve the item.');
                 },
-            }
+            },
         );
     };
 
@@ -127,10 +135,9 @@ export default function DataTable({
 
     // Handle filter changes (search, status, perPage)
     const handleFilterChange = (eOrObj) => {
-        const updated =
-            eOrObj?.target
-                ? { [eOrObj.target.name]: eOrObj.target.value }
-                : eOrObj;
+        const updated = eOrObj?.target
+            ? { [eOrObj.target.name]: eOrObj.target.value }
+            : eOrObj;
 
         onFilterChange({
             ...filters,
@@ -148,7 +155,7 @@ export default function DataTable({
                     <Input
                         type="text"
                         name="search"
-                        placeholder={meta.searchPlaceholderText || "Search..."}
+                        placeholder={meta.searchPlaceholderText || 'Search...'}
                         value={filters.search}
                         onChange={handleFilterChange}
                         disabled={meta?.searchDisabled}
@@ -172,57 +179,77 @@ export default function DataTable({
                         <SelectContent>
                             {statusOptions.map((status) => (
                                 <SelectItem key={status} value={status}>
-                                    {status.charAt(0).toUpperCase() + status.slice(1)}
+                                    {status.charAt(0).toUpperCase() +
+                                        status.slice(1)}
                                 </SelectItem>
                             ))}
                         </SelectContent>
                     </Select>
                 )}
 
-                {!isMyRecordsRoute && globalActions.industry_filter && (
-                    <div className="min-w-[250px]">
-                        <Popover>
-                            <PopoverTrigger asChild>
-                                <Button variant="outline" className="w-[220px] justify-between">
-                                    Industries ({filters.industries.length})
-                                </Button>
-                            </PopoverTrigger>
+                {!isMyRecordsRoute &&
+                    !isIndustryRoute &&
+                    !isServiceRoute &&
+                    globalActions.industry_filter &&
+                    Array.isArray(industries) &&
+                    industries.length > 0 && (
+                        <div className="min-w-[250px]">
+                            <Popover>
+                                <PopoverTrigger asChild>
+                                    <Button
+                                        variant="outline"
+                                        className="w-[220px] justify-between"
+                                    >
+                                        Industries (
+                                        {(filters?.industries || []).length})
+                                    </Button>
+                                </PopoverTrigger>
 
-                            <PopoverContent className="w-[220px] p-2">
-                                {industries.map((industry) => {
-                                    const id = String(industry.id);
-                                    const checked = filters.industries.includes(id);
+                                <PopoverContent className="w-[220px] p-2">
+                                    {industries.map((industry) => {
+                                        const id = String(industry.id);
+                                        const checked =
+                                            filters.industries.includes(id);
 
-                                    return (
-                                        <div
-                                            key={id}
-                                            className="flex items-center gap-2 py-1"
-                                        >
-                                            <Checkbox
-                                                checked={checked}
-                                                onCheckedChange={(val) => {
-                                                    const updated = val
-                                                        ? [...(filters.industries || []), id]
-                                                        : (filters.industries || []).filter(i => i !== id);
+                                        return (
+                                            <div
+                                                key={id}
+                                                className="flex items-center gap-2 py-1"
+                                            >
+                                                <Checkbox
+                                                    checked={checked}
+                                                    onCheckedChange={(val) => {
+                                                        const updated = val
+                                                            ? [
+                                                                  ...(filters.industries ||
+                                                                      []),
+                                                                  id,
+                                                              ]
+                                                            : (
+                                                                  filters.industries ||
+                                                                  []
+                                                              ).filter(
+                                                                  (i) =>
+                                                                      i !== id,
+                                                              );
 
-                                                    onFilterChange({
-                                                        ...filters,
-                                                        industries: updated,
-                                                        apply: true,
-                                                    });
-                                                }}
-                                            />
-                                            <span className="text-sm">
-                                                {industry.name}
-                                            </span>
-                                        </div>
-                                    );
-                                })}
-                            </PopoverContent>
-
-                        </Popover>
-                    </div>
-                )}
+                                                        onFilterChange({
+                                                            ...filters,
+                                                            industries: updated,
+                                                            apply: true,
+                                                        });
+                                                    }}
+                                                />
+                                                <span className="text-sm">
+                                                    {industry.name}
+                                                </span>
+                                            </div>
+                                        );
+                                    })}
+                                </PopoverContent>
+                            </Popover>
+                        </div>
+                    )}
                 {showSorting && (
                     <Select
                         value={`${filters.sort_by || ''}|${filters.sort_order || ''}`}
@@ -243,49 +270,85 @@ export default function DataTable({
                         </SelectTrigger>
 
                         <SelectContent>
-
                             {/* Users Page */}
                             {isUserRoute && (
                                 <>
-                                    <SelectItem value="name|asc">Name (A-Z)</SelectItem>
-                                    <SelectItem value="name|desc">Name (Z-A)</SelectItem>
+                                    <SelectItem value="name|asc">
+                                        Name (A-Z)
+                                    </SelectItem>
+                                    <SelectItem value="name|desc">
+                                        Name (Z-A)
+                                    </SelectItem>
 
-                                    <SelectItem value="industry|asc">Industry (A-Z)</SelectItem>
-                                    <SelectItem value="industry|desc">Industry (Z-A)</SelectItem>
+                                    <SelectItem value="industry|asc">
+                                        Industry (A-Z)
+                                    </SelectItem>
+                                    <SelectItem value="industry|desc">
+                                        Industry (Z-A)
+                                    </SelectItem>
 
-                                    <SelectItem value="created_at|desc">Newest</SelectItem>
-                                    <SelectItem value="created_at|asc">Oldest</SelectItem>
+                                    <SelectItem value="created_at|desc">
+                                        Newest
+                                    </SelectItem>
+                                    <SelectItem value="created_at|asc">
+                                        Oldest
+                                    </SelectItem>
                                 </>
                             )}
 
                             {/* Records Page */}
                             {isRecordRoute && (
                                 <>
-                                    <SelectItem value="last_name|asc">Last Name (A-Z)</SelectItem>
-                                    <SelectItem value="last_name|desc">Last Name (Z-A)</SelectItem>
+                                    <SelectItem value="last_name|asc">
+                                        Last Name (A-Z)
+                                    </SelectItem>
+                                    <SelectItem value="last_name|desc">
+                                        Last Name (Z-A)
+                                    </SelectItem>
 
-                                    <SelectItem value="industry|asc">Industry (A-Z)</SelectItem>
-                                    <SelectItem value="industry|desc">Industry (Z-A)</SelectItem>
+                                    <SelectItem value="industry|asc">
+                                        Industry (A-Z)
+                                    </SelectItem>
+                                    <SelectItem value="industry|desc">
+                                        Industry (Z-A)
+                                    </SelectItem>
 
-                                    <SelectItem value="user|asc">User (A-Z)</SelectItem>
-                                    <SelectItem value="user|desc">User (Z-A)</SelectItem>
+                                    <SelectItem value="user|asc">
+                                        User (A-Z)
+                                    </SelectItem>
+                                    <SelectItem value="user|desc">
+                                        User (Z-A)
+                                    </SelectItem>
 
-                                    <SelectItem value="created_at|desc">Newest</SelectItem>
-                                    <SelectItem value="created_at|asc">Oldest</SelectItem>
+                                    <SelectItem value="created_at|desc">
+                                        Newest
+                                    </SelectItem>
+                                    <SelectItem value="created_at|asc">
+                                        Oldest
+                                    </SelectItem>
                                 </>
                             )}
 
                             {/* Subscription Page */}
                             {isSubscriptionRoute && (
                                 <>
-                                    <SelectItem value="created_at|desc">Newest First</SelectItem>
-                                    <SelectItem value="created_at|asc">Oldest First</SelectItem>
-                                    <SelectItem value="stripe_status|asc">Status (A-Z)</SelectItem>
-                                    <SelectItem value="stripe_status|desc">Status (Z-A)</SelectItem>
-                                    <SelectItem value="trial_ends_at|desc">Trial Ending Soon</SelectItem>
+                                    <SelectItem value="created_at|desc">
+                                        Newest First
+                                    </SelectItem>
+                                    <SelectItem value="created_at|asc">
+                                        Oldest First
+                                    </SelectItem>
+                                    <SelectItem value="stripe_status|asc">
+                                        Status (A-Z)
+                                    </SelectItem>
+                                    <SelectItem value="stripe_status|desc">
+                                        Status (Z-A)
+                                    </SelectItem>
+                                    <SelectItem value="trial_ends_at|desc">
+                                        Trial Ending Soon
+                                    </SelectItem>
                                 </>
                             )}
-
                         </SelectContent>
                     </Select>
                 )}
@@ -336,7 +399,7 @@ export default function DataTable({
                                 >
                                     {filters.search?.trim().length >= 3
                                         ? 'This Individual Is Not In The Database'
-                                        : "No Records Found. Start By Adding Your First Record."}
+                                        : 'No Records Found. Start By Adding Your First Record.'}
                                 </td>
                             </tr>
                         ) : (
@@ -423,7 +486,11 @@ export default function DataTable({
 
                                                             {rowActions.resolve && (
                                                                 <DropdownMenuItem
-                                                                    onClick={() => setResolveId(row.id)}
+                                                                    onClick={() =>
+                                                                        setResolveId(
+                                                                            row.id,
+                                                                        )
+                                                                    }
                                                                     className="cursor-pointer"
                                                                 >
                                                                     <CheckCircle className="mr-2 h-4 w-4 text-red-600" />
@@ -434,7 +501,10 @@ export default function DataTable({
                                                             {Object.entries(
                                                                 rowActions,
                                                             ).map(
-                                                                ([key, value]) => {
+                                                                ([
+                                                                    key,
+                                                                    value,
+                                                                ]) => {
                                                                     if (
                                                                         [
                                                                             'view',
@@ -446,7 +516,7 @@ export default function DataTable({
                                                                         ) ||
                                                                         !value ||
                                                                         typeof value !==
-                                                                        'object'
+                                                                            'object'
                                                                     )
                                                                         return null;
 
@@ -508,10 +578,11 @@ export default function DataTable({
                                 <button
                                     key={page}
                                     onClick={() => goToPage(page)}
-                                    className={`cursor-pointer rounded px-3 py-1 ${page === meta.current_page
-                                        ? 'bg-black text-white'
-                                        : 'bg-gray-200 text-black hover:bg-gray-300'
-                                        }`}
+                                    className={`cursor-pointer rounded px-3 py-1 ${
+                                        page === meta.current_page
+                                            ? 'bg-black text-white'
+                                            : 'bg-gray-200 text-black hover:bg-gray-300'
+                                    }`}
                                 >
                                     {page}
                                 </button>
@@ -544,6 +615,5 @@ export default function DataTable({
                 message="This action will mark the item as resolved."
             />
         </div>
-
     );
 }

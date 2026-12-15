@@ -77,8 +77,10 @@ export default function Show({ record }: any) {
                         </div>
                         {/* Service */}
                         <div>
-                            <p className="text-sm font-semibold text-gray-700">Services</p>
-                            <div className="flex flex-wrap gap-1 mt-1">
+                            <p className="text-sm font-semibold text-gray-700">
+                                Services
+                            </p>
+                            <div className="mt-1 flex flex-wrap gap-1">
                                 {record?.services?.length > 0 ? (
                                     record.services.map((service) => (
                                         <span
@@ -89,7 +91,9 @@ export default function Show({ record }: any) {
                                         </span>
                                     ))
                                 ) : (
-                                    <p className="text-sm text-gray-500">No services</p>
+                                    <p className="text-sm text-gray-500">
+                                        No services
+                                    </p>
                                 )}
                             </div>
                         </div>
@@ -99,14 +103,14 @@ export default function Show({ record }: any) {
                                 ${record?.price}
                             </p>
                         </div>
-                        <div>
+                        {/* <div>
                             <p className="text-sm font-semibold">
                                 Incident Report
                             </p>
                             <p className="text-sm text-gray-600">
                                 {record?.incident_report}
                             </p>
-                        </div>
+                        </div> */}
                     </CardContent>
                 </Card>
             </div>

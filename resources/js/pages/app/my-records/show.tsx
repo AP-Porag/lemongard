@@ -80,14 +80,14 @@ export default function Show({ record }: any) {
                                 ${record?.price}
                             </p>
                         </div>
-                        <div>
+                        {/* <div>
                             <p className="text-sm font-semibold">
                                 Incident Report
                             </p>
                             <p className="text-sm text-gray-600">
                                 {record?.incident_report}
                             </p>
-                        </div>
+                        </div> */}
                     </CardContent>
                 </Card>
             </div>
