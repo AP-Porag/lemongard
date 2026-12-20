@@ -41,21 +41,6 @@ Route::get('/clear-config', function () {
     return "Config cleared! Now try your execute-command route again.";
 });
 
-Route::get('/execute-command', function () {
-    //    return redirect()->route('login');
-    Artisan::call('storage:link');
-    Artisan::call('migrate:fresh --seed');
-    Artisan::call('cache:clear');
-    Artisan::call('view:clear');
-    Artisan::call('route:clear');
-    Artisan::call('optimize');
-    dd('All commands executed successfully');
-
-    //deploy command
-    ///opt/alt/php84/usr/bin/php artisan migrate:fresh --seed -vvv
-
-});
-
 /*
 |--------------------------------------------------------------------------
 | Public Website Routes
