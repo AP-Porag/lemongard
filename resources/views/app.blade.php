@@ -5,6 +5,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+     {{-- SEO: Environment-based indexing --}}
+    @if(app()->environment('production'))
+        <meta name="robots" content="index, follow">
+
+        <link rel="canonical"
+              href="https://www.lemongard.com{{ request()->getPathInfo() }}">
+    @else
+        <meta name="robots" content="noindex, nofollow">
+    @endif
+
     <meta property="og:title" content="LemonGard" />
     <meta property="og:description"
         content="A client platform that respects your time –
