@@ -11,11 +11,11 @@ export default function FooterCredit({ text = 'MB Studio' }) {
 
     return (
         <p className="footer-credit">
-            Technology & Development Partner:
+            Technology & Development Partner:{' '}
             <a
                 href="https://madbrain.dev"
                 target="_blank"
-                className="text-[#E53F01]"
+                className="text-[#D38B00]"
                 rel={relAttribute}
             >
                 {text}

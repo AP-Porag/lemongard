@@ -1,8 +1,8 @@
 import { Linkedin, Twitter } from 'lucide-react';
-import LemonIcon from './LemonIcon';
 import FooterCredit from '@/components/madbrain';
 import { Logo } from '@/components/public/LemonIcon';
 import { LogoWhite } from '@/components/public/LemonIcon';
+import LemonIcon from './LemonIcon';
 
 const productLinks = [
     { label: 'How It Works', href: '/how-it-works' },
