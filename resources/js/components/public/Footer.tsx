@@ -1,5 +1,6 @@
 import { Linkedin, Twitter } from 'lucide-react';
 import LemonIcon from './LemonIcon';
+import FooterCredit from '@/components/madbrain';
 import { Logo } from '@/components/public/LemonIcon';
 import { LogoWhite } from '@/components/public/LemonIcon';
 
@@ -126,15 +127,7 @@ const Footer = () => {
                     </p>
 
                     <p className="text-center text-sm text-gray-400">
-                        Built with care in partnership with our{' '}
-                        <a
-                            href="https://www.madbrain.dev"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-medium text-[#F1B200] transition-colors hover:text-[#D99F00]"
-                        >
-                            Technology Partner
-                        </a>
+                        <FooterCredit text="Madbrain" />
                     </p>
                 </div>
             </div>
