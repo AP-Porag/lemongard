@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use App\Utils\GlobalConstant;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -17,19 +18,15 @@ class DatabaseSeeder extends Seeder
             PlanSeeder::class,
             IndustrySeeder::class,
         ]);
-        // User::factory(10)->create();
 
-        // User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
-        // User::factory(1)->create();
-
-        User::factory()->create([
-            'name' => 'Admin',
-            'email' => 'admin@app.com',
-            'password' => 12345678,
-            'role' => GlobalConstant::ROLE_ADMIN,
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@app.com'],
+            [
+                'name' => 'Admin',
+                'password' => Hash::make('12345678'),
+                'role' => GlobalConstant::ROLE_ADMIN,
+                'email_verified_at' => now(),
+            ]
+        );
     }
 }
